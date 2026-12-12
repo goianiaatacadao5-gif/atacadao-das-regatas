@@ -24,20 +24,106 @@ const PORT = process.env.PORT || 3000;
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const DB_FILE = path.join(DATA_DIR, 'products.json');
+const SEED_FILE = path.join(__dirname, 'seed', 'products.json');
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.createHash('sha256').update('sess:' + ADMIN_PASSWORD).digest('hex');
 const IS_PROD = process.env.NODE_ENV === 'production';
 
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-if (!fs.existsSync(DB_FILE)) fs.copyFileSync(path.join(__dirname, 'seed', 'products.json'), DB_FILE);
+/* Persistência opcional via GitHub (ideal para plano gratuito do Render) */
+const GH_TOKEN = process.env.GITHUB_TOKEN || '';
+const GH_REPO = process.env.GITHUB_REPO || ''; // formato: usuario/repositorio
+const GH_BRANCH = process.env.GITHUB_BRANCH || 'main';
+const GH_ENABLED = Boolean(GH_TOKEN && GH_REPO);
 
-/* ---------- banco de dados em arquivo (escrita atômica) ---------- */
-let products = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-function save() {
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+if (!fs.existsSync(DB_FILE) && fs.existsSync(SEED_FILE)) {
+  fs.copyFileSync(SEED_FILE, DB_FILE);
+}
+
+let products = fs.existsSync(DB_FILE) ? JSON.parse(fs.readFileSync(DB_FILE, 'utf8')) : [];
+let ghQueue = Promise.resolve();
+
+function saveLocal() {
   const tmp = DB_FILE + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify(products, null, 1));
+  fs.writeFileSync(tmp, JSON.stringify(products, null, 2));
   fs.renameSync(tmp, DB_FILE);
 }
+
+async function ghGetFile(repoPath) {
+  const [owner, repo] = GH_REPO.split('/');
+  const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${repoPath}?ref=${encodeURIComponent(GH_BRANCH)}`;
+  const res = await fetch(url, {
+    headers: {
+      'Authorization': `Bearer ${GH_TOKEN}`,
+      'Accept': 'application/vnd.github+json',
+      'User-Agent': 'atacadao-das-regatas-server'
+    }
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`GitHub GET ${repoPath} falhou (${res.status})`);
+  return res.json();
+}
+
+async function ghPutFile(repoPath, buffer, message) {
+  const [owner, repo] = GH_REPO.split('/');
+  const existing = await ghGetFile(repoPath).catch(() => null);
+  const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${repoPath}`;
+  const body = {
+    message,
+    content: Buffer.from(buffer).toString('base64'),
+    branch: GH_BRANCH,
+    ...(existing && existing.sha ? { sha: existing.sha } : {})
+  };
+  const res = await fetch(url, {
+    method: 'PUT',
+    headers: {
+      'Authorization': `Bearer ${GH_TOKEN}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'User-Agent': 'atacadao-das-regatas-server'
+    },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`GitHub PUT ${repoPath} falhou (${res.status}): ${errText}`);
+  }
+}
+
+function enqueueGitHub(task) {
+  if (!GH_ENABLED) return Promise.resolve();
+  ghQueue = ghQueue.then(task).catch(err => {
+    console.error('[github-sync]', err.message);
+  });
+  return ghQueue;
+}
+
+async function syncProductsFromGitHubOnBoot() {
+  if (!GH_ENABLED) return;
+  try {
+    const remote = await ghGetFile('data/products.json');
+    if (remote && remote.content) {
+      const decoded = Buffer.from(remote.content, 'base64').toString('utf8');
+      const parsed = JSON.parse(decoded);
+      if (Array.isArray(parsed)) {
+        products = parsed;
+        saveLocal();
+        console.log('[github-sync] Catálogo carregado do GitHub.');
+      }
+    }
+  } catch (err) {
+    console.warn('[github-sync] Não foi possível ler data/products.json no boot:', err.message);
+  }
+}
+
+function save() {
+  saveLocal();
+  if (GH_ENABLED) {
+    const snapshot = JSON.stringify(products, null, 2);
+    enqueueGitHub(() => ghPutFile('data/products.json', Buffer.from(snapshot, 'utf8'), 'Atualiza catálogo via painel admin'));
+  }
+}
+
 const money = n => 'R$ ' + n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const clean = (v, max = 120) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 
@@ -187,7 +273,7 @@ function normalize(b, base = {}) {
   if (b.description !== undefined) out.description = clean(b.description, 400);
   if (b.active !== undefined) out.active = !!b.active;
   if (b.sizes !== undefined) out.sizes = RULES.sizes.filter(s => Array.isArray(b.sizes) && b.sizes.includes(s));
-  if (b.images !== undefined) out.images = (Array.isArray(b.images) ? b.images : []).filter(u => /^\/(img\/p|uploads)\/[\w.-]+\.(webp|jpg|png)$/.test(u)).slice(0, 8);
+  if (b.images !== undefined) out.images = (Array.isArray(b.images) ? b.images : []).filter(u => /^\/(img\/p|img|uploads)\/[\w.-]+\.(webp|jpg|jpeg|png)$/i.test(u)).slice(0, 8);
   if (!out.name || !out.model || !out.color) throw new Error('Preencha nome, modelo e cor.');
   if (!out.sizes || !out.sizes.length) throw new Error('Marque pelo menos um tamanho.');
   if (!out.images || !out.images.length) throw new Error('Adicione pelo menos uma foto.');
@@ -210,6 +296,7 @@ app.delete('/api/admin/products/:id', auth, (req, res) => {
   if (products.length === n) return res.status(404).json({ error: 'Produto não encontrado.' });
   save(); res.json({ ok: true });
 });
+
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024, files: 1 } });
 app.post('/api/admin/upload', auth, upload.single('foto'), async (req, res) => {
   try {
@@ -217,13 +304,27 @@ app.post('/api/admin/upload', auth, upload.single('foto'), async (req, res) => {
     if (!/^image\/(jpeg|png|webp)$/.test(req.file.mimetype)) throw new Error('Use JPG, PNG ou WEBP.');
     const id = 'u-' + crypto.randomBytes(6).toString('hex');
     if (sharp) {
-      await sharp(req.file.buffer).rotate().resize(900, 1200, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(UPLOAD_DIR, id + '.webp'));
-      await sharp(req.file.buffer).rotate().resize(480, 640, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 74 }).toFile(path.join(UPLOAD_DIR, id + '-t.webp'));
-      return res.json({ url: `/uploads/${id}.webp` });
+      const mainBuf = await sharp(req.file.buffer).rotate().resize(900, 1200, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+      const thumbBuf = await sharp(req.file.buffer).rotate().resize(480, 640, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 74 }).toBuffer();
+      const mainName = `${id}.webp`;
+      const thumbName = `${id}-t.webp`;
+      fs.writeFileSync(path.join(UPLOAD_DIR, mainName), mainBuf);
+      fs.writeFileSync(path.join(UPLOAD_DIR, thumbName), thumbBuf);
+      if (GH_ENABLED) {
+        await Promise.all([
+          enqueueGitHub(() => ghPutFile(`data/uploads/${mainName}`, mainBuf, `Upload ${mainName}`)),
+          enqueueGitHub(() => ghPutFile(`data/uploads/${thumbName}`, thumbBuf, `Upload ${thumbName}`))
+        ]);
+      }
+      return res.json({ url: `/uploads/${mainName}` });
     }
     const ext = req.file.mimetype === 'image/png' ? 'png' : req.file.mimetype === 'image/webp' ? 'webp' : 'jpg';
-    fs.writeFileSync(path.join(UPLOAD_DIR, `${id}.${ext}`), req.file.buffer);
-    res.json({ url: `/uploads/${id}.${ext}` });
+    const fileName = `${id}.${ext}`;
+    fs.writeFileSync(path.join(UPLOAD_DIR, fileName), req.file.buffer);
+    if (GH_ENABLED) {
+      await enqueueGitHub(() => ghPutFile(`data/uploads/${fileName}`, req.file.buffer, `Upload ${fileName}`));
+    }
+    res.json({ url: `/uploads/${fileName}` });
   } catch (e) { res.status(400).json({ error: e.message }); }
 });
 
@@ -235,9 +336,12 @@ app.use(express.static(path.join(__dirname, 'public'), { maxAge: '5m', extension
 app.use((req, res) => res.status(404).sendFile(path.join(__dirname, 'public/index.html')));
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`${RULES.storeName} no ar: http://localhost:${PORT}`);
-    console.log(ADMIN_PASSWORD ? `Painel: http://localhost:${PORT}/admin` : '[aviso] ADMIN_PASSWORD não definida — painel administrativo desativado.');
-  });
+  (async () => {
+    await syncProductsFromGitHubOnBoot();
+    app.listen(PORT, () => {
+      console.log(`${RULES.storeName} no ar: http://localhost:${PORT}`);
+      console.log(ADMIN_PASSWORD ? `Painel: http://localhost:${PORT}/admin` : '[aviso] ADMIN_PASSWORD não definida — painel administrativo desativado.');
+    });
+  })();
 }
 module.exports = { app, RULES, priceCart, buildMessage };
