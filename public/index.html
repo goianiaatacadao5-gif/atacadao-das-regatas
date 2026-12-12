@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATACADÃO DAS REGATAS — Regatas e manguinhas a R$ 10,00 a unidade</title>
+<meta name="description" content="Regatas e manguinhas de ribana canelada a R$ 10,00 a unidade. Misture modelos, cores e tamanhos. Pedido mínimo de 10 peças, frete fixo de R$ 30,00. Finalize pelo WhatsApp.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M20 10h8c0 6 3 9 4 9s4-3 4-9h8l3 14-5 4v26H22V28l-5-4z' fill='%23ff1f7a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/img/p/regata-01.webp" fetchpriority="high">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="top">PEDIDO MÍNIMO: 10 PEÇAS · FRETE FIXO: R$ 30,00 · MISTURE CORES E TAMANHOS</div>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="/" aria-label="ATACADÃO DAS REGATAS — início">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#ff1f7a"/><path d="M20 10h8c0 6 3 9 4 9s4-3 4-9h8l3 14-5 4v26H22V28l-5-4z" fill="#000"/><path d="M28 10c0 6 2 9 4 9s4-3 4-9" fill="none" stroke="#fff" stroke-width="2"/></svg>
+    <span>Atacadão<br>das Regatas<small>R$ 10 A UNIDADE</small></span>
+  </a>
+  <form class="search" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr" for="q">Buscar produtos</label><input id="q" type="search" placeholder="Buscar modelo ou cor" autocomplete="off"></form>
+  <nav class="nav" aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#como-comprar">Como comprar</a></nav>
+  <button class="cartbtn" id="openCart" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="tx">Carrinho</span><span class="n" id="cnt">0</span></button>
+</div></header>
+
+<main>
+<section class="hero" aria-label="Destaque">
+ <div class="wrap">
+  <div>
+   <div class="brand">Atacadão das Regatas</div>
+   <h1>Regatas a apenas <em>R$ 10,00</em> a unidade!</h1>
+   <p class="lead">Escolha seus modelos favoritos. Misture cores e tamanhos.</p>
+   <ul class="rules"><li>Pedido mínimo: <b>10 peças</b></li><li>Frete fixo: <b>R$ 30,00</b></li><li>Compre pelo <b>WhatsApp</b></li></ul>
+   <a class="btn pulse" href="#catalogo">Comprar agora</a>
+  </div>
+  <div class="stagewrap">
+   <div class="sticker" aria-hidden="true"><small>QUALQUER PEÇA</small><b>R$10</b><i>a unidade</i></div>
+   <div class="stage" id="stage" aria-roledescription="carrossel" aria-label="Fotos dos produtos"></div>
+  </div>
+ </div>
+</section>
+
+<div class="perks"><div class="wrap">
+ <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M16.5 7.5C15.5 6 13.9 5.5 12 5.5c-2.2 0-4 1-4 2.8 0 4.2 8.5 1.9 8.5 6.2 0 1.8-1.9 3-4.5 3-2.1 0-3.8-.7-4.7-2.3"/></svg><div>Preço único<span>R$ 10,00 em qualquer peça</span></div></div>
+ <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><div>Mínimo de 10 peças<span>Misture modelos, cores e tamanhos</span></div></div>
+ <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 9h4l4 3v4h-8"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><div>Frete fixo R$ 30,00<span>Um valor por pedido</span></div></div>
+ <div class="perk"><svg viewBox="0 0 24 24" fill="#000"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><div>Finalize no WhatsApp<span>Pedido pronto, só enviar</span></div></div>
+</div></div>
+
+<section class="cat" id="catalogo"><div class="wrap">
+ <div class="sec-h"><h2>Catálogo</h2><p>Toque na peça para escolher tamanhos e quantidades. Todas custam R$ 10,00.</p></div>
+ <div class="tabs" id="tabs" role="group" aria-label="Filtrar por modelo"></div>
+ <div class="grid" id="grid" aria-live="polite"></div>
+ <div class="empty" id="empty" hidden>Nenhuma peça encontrada. Tente outra cor ou limpe a busca.</div>
+</div></section>
+
+<section class="how" id="como-comprar"><div class="wrap">
+ <h2>Como comprar</h2>
+ <ol class="steps">
+  <li><b>Escolha as peças</b><span>Selecione modelo, cor, tamanho e quantidade.</span></li>
+  <li><b>Complete 10 peças</b><span>Pode misturar tudo. A barra de progresso mostra quanto falta.</span></li>
+  <li><b>Informe o endereço</b><span>Preencha seus dados e o endereço de entrega.</span></li>
+  <li><b>Envie pelo WhatsApp</b><span>Abrimos a conversa com o pedido pronto. Falta só tocar em enviar.</span></li>
+ </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div><a class="logo" href="/"><span>Atacadão<br>das Regatas</span></a><p style="margin-top:8px">Regatas e manguinhas de ribana canelada no atacado.</p></div>
+ <div><p>WhatsApp da loja</p><a class="btn wa sm" href="https://wa.me/5562991475492" target="_blank" rel="noopener">(62) 99147-5492</a></div>
+</div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho" aria-hidden="true">
+ <div class="dh"><h2>Seu carrinho</h2><button class="x" data-close aria-label="Fechar carrinho">×</button></div>
+ <div class="prog"><p id="pmsg"></p><div class="bar" id="pbar"><i></i></div></div>
+ <div class="dl" id="dl"></div>
+ <div class="df">
+  <div class="sum"><div><span>Peças</span><span id="sp"></span></div><div><span>Produtos (<span id="su"></span> cada)</span><span id="ss"></span></div><div><span>Frete fixo</span><span id="sf"></span></div><div class="t"><span>Total</span><span id="st"></span></div></div>
+  <a class="btn" id="goCk" href="/checkout">Finalizar pedido</a>
+  <button class="back" data-close>Voltar às compras</button>
+ </div>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Escolher tamanhos"></div>
+<button class="cartbar" id="cartbar" aria-label="Abrir carrinho"><span class="mini"><span id="cbt"></span><div class="bar" id="cbb"><i></i></div></span><span class="go">Ver carrinho</span></button>
+<a class="wafab" href="https://wa.me/5562991475492" target="_blank" rel="noopener" aria-label="Falar com a loja no WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<script src="/common.js"></script>
+<script src="/home.js"></script>
+</body></html>

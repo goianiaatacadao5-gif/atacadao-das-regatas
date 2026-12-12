@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finalizar pedido — ATACADÃO DAS REGATAS</title><meta name="robots" content="noindex"><meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M20 10h8c0 6 3 9 4 9s4-3 4-9h8l3 14-5 4v26H22V28l-5-4z' fill='%23ff1f7a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="hd mini-hd"><div class="wrap"><a class="logo" href="/"><span>Atacadão<br>das Regatas</span></a><a class="back" href="/#catalogo">← Voltar às compras</a></div></header>
+<main class="ck"><div class="wrap">
+ <form id="form" novalidate autocomplete="on">
+  <div class="panel"><h2>Seus dados</h2>
+   <div class="alert" id="alert" role="alert"></div>
+   <div class="fg">
+    <div class="f"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" required placeholder="Maria da Silva"><div class="er"></div></div>
+    <div class="f"><label for="whatsapp">Seu WhatsApp <small>(com DDD)</small></label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(62) 99999-9999"><div class="er"></div></div>
+   </div></div>
+  <div class="panel"><h2>Endereço de entrega</h2>
+   <div class="fg">
+    <div class="f h"><label for="cep">CEP</label><input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" required placeholder="00000-000" maxlength="9"><div class="er"></div></div>
+    <div class="f h"><label for="estado">Estado</label><select id="estado" name="estado" autocomplete="address-level1" required><option value="">Selecione</option></select><div class="er"></div></div>
+    <div class="f"><label for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2" required><div class="er"></div></div>
+    <div class="f"><label for="bairro">Bairro</label><input id="bairro" name="bairro" required><div class="er"></div></div>
+    <div class="f q"><label for="rua">Rua ou avenida</label><input id="rua" name="rua" autocomplete="address-line1" required><div class="er"></div></div>
+    <div class="f t"><label for="numero">Número</label><input id="numero" name="numero" inputmode="text" required placeholder="123 ou S/N"><div class="er"></div></div>
+    <div class="f h"><label for="complemento">Complemento <small>(opcional)</small></label><input id="complemento" name="complemento" autocomplete="address-line2" placeholder="Apto, bloco, casa"><div class="er"></div></div>
+    <div class="f h"><label for="referencia">Ponto de referência</label><input id="referencia" name="referencia" required placeholder="Perto de..."><div class="er"></div></div>
+   </div></div>
+  <div class="panel done" id="done"></div>
+ </form>
+ <aside class="panel os" aria-label="Resumo do pedido"><h2>Resumo do pedido</h2>
+  <div id="empty" hidden><p class="mt">Seu carrinho está vazio.</p><a class="btn" href="/#catalogo" style="width:100%">Ir ao catálogo</a></div>
+  <div id="lines"></div>
+  <div class="sum" id="sum"><div><span>Quantidade</span><span id="sp"></span></div><div><span>Valor unitário</span><span id="su"></span></div><div><span>Valor dos produtos</span><span id="ss"></span></div><div><span>Frete fixo</span><span id="sf"></span></div><div class="t"><span>TOTAL DO PEDIDO</span><span id="st"></span></div></div>
+  <div class="alert warn" id="min"></div>
+  <button class="btn wa" id="send" type="submit" form="form" style="width:100%">Finalizar pedido no WhatsApp</button>
+  <p class="lock">Você revisa a mensagem no WhatsApp e toca em enviar.</p>
+ </aside>
+</div></main>
+<a class="wafab" href="https://wa.me/5562991475492" target="_blank" rel="noopener" aria-label="Falar com a loja no WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<script src="/common.js"></script><script src="/checkout.js"></script>
+</body></html>
