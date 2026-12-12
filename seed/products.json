@@ -1,0 +1,744 @@
+[
+ {
+  "id": "regata-01",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Turquesa",
+  "color": "Turquesa",
+  "colorHex": "#19c3c8",
+  "images": [
+   "/img/p/regata-01.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-02",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Pink",
+  "color": "Pink",
+  "colorHex": "#b0125f",
+  "images": [
+   "/img/p/regata-02.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-03",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Verde Menta",
+  "color": "Verde Menta",
+  "colorHex": "#9fd69a",
+  "images": [
+   "/img/p/regata-03.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-04",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Cinza Mescla",
+  "color": "Cinza Mescla",
+  "colorHex": "#a9adb3",
+  "images": [
+   "/img/p/regata-04.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-05",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Bege",
+  "color": "Bege",
+  "colorHex": "#c9b38f",
+  "images": [
+   "/img/p/regata-05.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-06",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Vinho",
+  "color": "Vinho",
+  "colorHex": "#6e1626",
+  "images": [
+   "/img/p/regata-06.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-07",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Rosa Bebê",
+  "color": "Rosa Bebê",
+  "colorHex": "#f5c6d0",
+  "images": [
+   "/img/p/regata-07.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-08",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Azul Marinho",
+  "color": "Azul Marinho",
+  "colorHex": "#1b2144",
+  "images": [
+   "/img/p/regata-08.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-09",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Azul Royal",
+  "color": "Azul Royal",
+  "colorHex": "#0b3fb0",
+  "images": [
+   "/img/p/regata-09.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-10",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Azul Claro",
+  "color": "Azul Claro",
+  "colorHex": "#a9cdf0",
+  "images": [
+   "/img/p/regata-10.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-11",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Vermelho",
+  "color": "Vermelho",
+  "colorHex": "#b0112a",
+  "images": [
+   "/img/p/regata-11.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-12",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Verde Militar",
+  "color": "Verde Militar",
+  "colorHex": "#7b9460",
+  "images": [
+   "/img/p/regata-12.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-13",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Marrom Café",
+  "color": "Marrom Café",
+  "colorHex": "#3b2523",
+  "images": [
+   "/img/p/regata-13.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-14",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Caramelo",
+  "color": "Caramelo",
+  "colorHex": "#b98a5e",
+  "images": [
+   "/img/p/regata-14.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-15",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Branco",
+  "color": "Branco",
+  "colorHex": "#ffffff",
+  "images": [
+   "/img/p/regata-15.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "regata-16",
+  "model": "Regata Canelada",
+  "name": "Regata Canelada Preto",
+  "color": "Preto",
+  "colorHex": "#111111",
+  "images": [
+   "/img/p/regata-16.webp"
+  ],
+  "description": "Regata feminina de ribana canelada de algodão, com acabamento em contraste na gola e cavas.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-01",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Cinza Mescla",
+  "color": "Cinza Mescla",
+  "colorHex": "#a9adb3",
+  "images": [
+   "/img/p/manga-01.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-02",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Pink",
+  "color": "Pink",
+  "colorHex": "#c4146b",
+  "images": [
+   "/img/p/manga-02.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-03",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Rosa Claro",
+  "color": "Rosa Claro",
+  "colorHex": "#f5c6d0",
+  "images": [
+   "/img/p/manga-03.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-04",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Vermelho",
+  "color": "Vermelho",
+  "colorHex": "#c8102e",
+  "images": [
+   "/img/p/manga-04.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-05",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Branco",
+  "color": "Branco",
+  "colorHex": "#ffffff",
+  "images": [
+   "/img/p/manga-05.webp",
+   "/img/p/manga-11.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-06",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Verde Menta",
+  "color": "Verde Menta",
+  "colorHex": "#a9e0a4",
+  "images": [
+   "/img/p/manga-06.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-07",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Caramelo",
+  "color": "Caramelo",
+  "colorHex": "#a8662b",
+  "images": [
+   "/img/p/manga-07.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-08",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Vinho",
+  "color": "Vinho",
+  "colorHex": "#6e1626",
+  "images": [
+   "/img/p/manga-08.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-09",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Azul Royal",
+  "color": "Azul Royal",
+  "colorHex": "#0b3fb0",
+  "images": [
+   "/img/p/manga-09.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-10",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Coral",
+  "color": "Coral",
+  "colorHex": "#e5604e",
+  "images": [
+   "/img/p/manga-10.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-12",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Preto",
+  "color": "Preto",
+  "colorHex": "#111111",
+  "images": [
+   "/img/p/manga-12.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-13",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Verde Esmeralda",
+  "color": "Verde Esmeralda",
+  "colorHex": "#14958f",
+  "images": [
+   "/img/p/manga-13.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-14",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Lilás",
+  "color": "Lilás",
+  "colorHex": "#b9a4e6",
+  "images": [
+   "/img/p/manga-14.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-15",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Rosa",
+  "color": "Rosa",
+  "colorHex": "#f2a6b8",
+  "images": [
+   "/img/p/manga-15.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-16",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Azul Marinho",
+  "color": "Azul Marinho",
+  "colorHex": "#1b2144",
+  "images": [
+   "/img/p/manga-16.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-17",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Terracota",
+  "color": "Terracota",
+  "colorHex": "#b9541f",
+  "images": [
+   "/img/p/manga-17.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-18",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Mostarda",
+  "color": "Mostarda",
+  "colorHex": "#e0a21b",
+  "images": [
+   "/img/p/manga-18.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-19",
+  "model": "Manguinha Canelada",
+  "name": "Manguinha Canelada Verde Oliva",
+  "color": "Verde Oliva",
+  "colorHex": "#6b7a2f",
+  "images": [
+   "/img/p/manga-19.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, modelagem ajustada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-20",
+  "model": "Manguinha Listrada",
+  "name": "Manguinha Listrada Marinho",
+  "color": "Marinho",
+  "colorHex": "#1b2144",
+  "images": [
+   "/img/p/manga-20.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, listrada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-21",
+  "model": "Manguinha Listrada",
+  "name": "Manguinha Listrada Vinho",
+  "color": "Vinho",
+  "colorHex": "#6e1626",
+  "images": [
+   "/img/p/manga-21.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, listrada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-22",
+  "model": "Manguinha Listrada",
+  "name": "Manguinha Listrada Mostarda",
+  "color": "Mostarda",
+  "colorHex": "#e0a21b",
+  "images": [
+   "/img/p/manga-22.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, listrada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-23",
+  "model": "Manguinha Listrada",
+  "name": "Manguinha Listrada Verde Oliva",
+  "color": "Verde Oliva",
+  "colorHex": "#6b7a2f",
+  "images": [
+   "/img/p/manga-23.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, listrada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ },
+ {
+  "id": "manga-24",
+  "model": "Manguinha Listrada",
+  "name": "Manguinha Listrada Marrom",
+  "color": "Marrom",
+  "colorHex": "#4a2c24",
+  "images": [
+   "/img/p/manga-24.webp"
+  ],
+  "description": "Manguinha feminina de ribana canelada de algodão, listrada.",
+  "sizes": [
+   "P",
+   "M",
+   "G",
+   "GG",
+   "G1"
+  ],
+  "active": true
+ }
+]
